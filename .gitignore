@@ -1,0 +1,8 @@
+.env
+var/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+/Engineering Intern assignment.pdf
+/Restaurant chain dummy data Sep-Nov 2026.xlsx

@@ -1,0 +1,6 @@
+.env
+var/
+.git/
+**/__pycache__/
+tests/
+*.pdf
