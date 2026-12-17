@@ -2,8 +2,8 @@
 
 A Telegram bot for the owner or finance head of an 8-outlet restaurant chain. Ask a question by typing or voice note, in English or Hinglish. The answer is calculated from the sheet at that moment and sent back as a reply, with a PDF one tap away.
 
-- **Demo video:** _add link_
-- **Try it:** https://t.me/oota_fin_bot _(works while the bot is running)_
+- **Demo video:** https://drive.google.com/file/d/1fZunVpNHS__m0o6zO8-HXgmR3cW2vF7V/view?usp=sharing
+- **Try it:** https://t.me/oota_fin_bot (hosted on Render's free plan; the first reply after a quiet spell can take up to a minute)
 
 ## The main idea: the AI never does the maths
 
@@ -88,6 +88,8 @@ python -m app.bot
 Keys: Gemini (aistudio.google.com), Groq (console.groq.com, also used for voice) and a Telegram token from @BotFather. Free tiers are enough for a demo.
 
 To host it, use the `Dockerfile` on any service that keeps one instance running, and set the same keys there. Only one copy of the bot can run at a time. Mount a disk at `/app/var` to keep conversation memory and logs across restarts.
+
+The live bot runs on Render's free plan from this `Dockerfile`. Render puts free services to sleep after 15 minutes without web traffic, so an UptimeRobot check every 5 minutes keeps it awake. The free plan has no disk, so conversation memory and logs reset when Render restarts the bot.
 
 ## Privacy
 
