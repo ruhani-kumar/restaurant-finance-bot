@@ -93,14 +93,14 @@ To host it, use the `Dockerfile` on any service that keeps one instance running,
 
 The data here is dummy data. Free AI tiers may use what they receive to improve their products, so real customer data should go through a paid plan. Set `ALLOWED_CHAT_IDS` to limit who can use the bot. Logs store a short hash instead of the Telegram ID, but they do include the questions.
 
+
 ## How I used AI tools
 
-I built this with Claude Code. It explored the sheet, wrote the code and tests, and drafted this README. The tests compare results with the workbook, so the numbers don't rest on trusting generated code.
+I refined the plan and built this with Claude Code, an AI coding assistant. It wrote most of the code and tests. I directed the work and checked the results:
 
-## What I'd build next
+- **Approach:** I went through the brief with it, came up with the plan and refined it with Claude Code, and chose Telegram and free AI models so the bot costs nothing to run.
+- **Accounts and keys:** I set up the Gemini, Groq and Telegram accounts.
+- **Testing:** I tested the bot on my phone with typed questions, follow-ups, the Show source and PDF buttons, and a voice note. My test showed that a Hinglish follow-up got an English reply, which led to a fix.
+- **Publishing:** I published the repo, hosted the bot and recorded the demo.
 
-1. **Chase missing payouts.** Draft the message to Zomato or Swiggy with the settlement ID and amount, for the owner to approve.
-2. **Tell the owner first.** Send a short message when a payout is missing or a large bill is about to be overdue.
-3. **Live data.** Read from Google Sheets, the POS and the bank feed instead of a file.
-4. **Outlet managers.** Give each manager answers for their own outlet only.
-5. **WhatsApp.** Only `app/bot.py` deals with Telegram, so the calculations and checks stay the same.
+The numbers don't depend on trusting generated code. The tests compare every key figure with the workbook itself.

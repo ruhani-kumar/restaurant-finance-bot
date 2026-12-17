@@ -230,7 +230,10 @@ def serve_health(port):
         def do_GET(self):
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(b"ok")
+            if self.command != "HEAD":
+                self.wfile.write(b"ok")
+
+        do_HEAD = do_GET          # uptime monitors ask with HEAD
 
         def log_message(self, *_):
             pass
@@ -244,6 +247,8 @@ def main():
     token = os.getenv("TELEGRAM_BOT_TOKEN")
     if not token:
         raise SystemExit("TELEGRAM_BOT_TOKEN is missing. Add it to the .env file.")
+    if os.getenv("PORT"):          # open this first: loading the workbook is slow on a small server
+        serve_health(int(os.environ["PORT"]))
     book = load()
     write_db(book)
     tg = Telegram(token)
@@ -255,8 +260,6 @@ def main():
     tg.call("setMyCommands", commands=[{"command": "new", "description": "Start a fresh conversation"},
                                        {"command": "checks", "description": "Problems found in the data"}, {"command": "help", "description": "What I can answer"}])
     bot = Bot(tg, Agent(Metrics(book)), Store())
-    if os.getenv("PORT"):
-        serve_health(int(os.environ["PORT"]))
     log.info("Running as @%s with %s", me["username"], llm.available())
     offset = 0
     with ThreadPoolExecutor(8) as pool:

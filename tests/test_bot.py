@@ -112,3 +112,15 @@ def test_start(m, tmp_path):
     bot, tg, _ = make(m, tmp_path)
     bot.handle(msg("/start"))
     assert len(tg.sent[-1][1]["reply_markup"]["inline_keyboard"]) == 4
+
+
+def test_health_page_answers_hosts_and_uptime_monitors():
+    import socket
+    import httpx
+    from app.bot import serve_health
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    serve_health(port)
+    assert httpx.get(f"http://127.0.0.1:{port}/").text == "ok"
+    assert httpx.head(f"http://127.0.0.1:{port}/").status_code == 200
